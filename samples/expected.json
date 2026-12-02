@@ -130,7 +130,6 @@
   "quotation_09_maju_bersama_foto.jpg": {
     "document_type": "quotation",
     "vendor_name": "PT Maju Bersama",
-    "quotation_date_iso": null,
     "grand_total": 7200000,
     "line_items": [
       {"quantity": 5, "unit_price": 1100000, "line_total": 5500000},

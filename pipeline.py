@@ -22,9 +22,10 @@ Aturan:
 - "currency" (level dokumen dan tiap baris): tulis persis seperti di dokumen (Rp, USD, IDR). Jika tidak ditulis, null.
 - "payment_terms" hanya berisi syarat pembayaran. Catatan pajak masuk ke field pajak.
 - "discount" tiap baris: tulis seperti di dokumen (misalnya "10%"), atau null.
-- "quotation_date" dan "valid_until": salin teks persis seperti tertulis.
-- Nomor dokumen dan tanggal: salin persis. Untuk angka uang, jika huruf O jelas menggantikan angka 0
-  karena salah baca OCR, perbaiki dan catat di warnings.
+- Nomor dokumen, tanggal, dan masa berlaku: salin persis seperti tertulis. JANGAN dikoreksi,
+  walau tampak salah baca OCR (misalnya huruf O di antara angka). Biarkan apa adanya.
+- Angka uang dan jumlah: jika huruf O jelas menggantikan angka 0 karena salah baca OCR,
+  perbaiki dan catat di warnings.
 - "document_type": quotation, invoice, po, pr, atau other berdasarkan isi dokumen.
 - "warnings": hal yang janggal, tidak terbaca, atau tidak konsisten.
 """

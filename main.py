@@ -22,7 +22,7 @@ def process(path: Path, ocr, llm) -> dict:
         markdown_path.write_text(markdown, encoding="utf-8")
 
     extraction = extract_quotation(llm, markdown)
-    report = validate(extraction)
+    report = validate(extraction, markdown)
 
     result = {
         "file": path.name,

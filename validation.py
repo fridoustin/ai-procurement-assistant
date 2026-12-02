@@ -26,8 +26,28 @@ CURRENCY_ALIASES = {
     "usd": "USD", "us$": "USD", "$": "USD",
 }
 
-# Huruf O/I/l yang terselip di antara angka biasanya salah baca OCR
-OCR_SUSPECT = re.compile(r"\d[OoIl]\b|\b[OoIl]\d|\d[OoIl]\d")
+HTML_TAG = re.compile(r"<[^>]+>")
+NUMBER_LIKE = re.compile(r"^[0-9OoIl.,/\-]+$")          # token angka, mungkin ada huruf O/I/l
+CODE_WITH_O = re.compile(r"\d[Oo]\d|[/.\-][Oo]\d|\d[Oo][/.\-]")  # kode seperti MB/O78/2O26
+ZERO_IN_WORD = re.compile(r"[A-Za-z]0[A-Za-z]")         # kata seperti Quotati0n
+
+
+def find_ocr_noise(text: Optional[str], limit: int = 6) -> list[str]:
+    """Cari token yang kemungkinan salah baca OCR (huruf O/I/l menggantikan angka, atau sebaliknya)."""
+    if not text:
+        return []
+    found: list[str] = []
+    for raw in HTML_TAG.sub(" ", text).split():
+        token = raw.strip("():;")
+        has_digit = any(ch.isdigit() for ch in token)
+        suspicious = (
+            (NUMBER_LIKE.match(token) and has_digit and any(ch in "OoIl" for ch in token))
+            or CODE_WITH_O.search(token)
+            or ZERO_IN_WORD.search(token)
+        )
+        if suspicious and token not in found:
+            found.append(token)
+    return found[:limit]
 
 
 def fmt(value: float) -> str:
@@ -86,7 +106,7 @@ def parse_discount_percent(text: Optional[str]) -> Optional[float]:
     return float(m[1].replace(",", ".")) if m else None
 
 
-def validate(doc: QuotationExtraction) -> dict:
+def validate(doc: QuotationExtraction, ocr_text: Optional[str] = None) -> dict:
     issues: list[dict] = []
 
     def add(level: str, code: str, message: str) -> None:
@@ -117,12 +137,12 @@ def validate(doc: QuotationExtraction) -> dict:
     elif not all_currencies:
         add("warning", "CURRENCY_MISSING", "Mata uang tidak tertulis di dokumen.")
 
-    # Tanggal dan nomor (deteksi salah baca OCR)
-    for label, value in (("nomor quotation", doc.quotation_number),
-                         ("tanggal quotation", doc.quotation_date)):
-        if value and OCR_SUSPECT.search(value):
-            add("warning", "OCR_SUSPECT",
-                f"Teks {label} '{value}' mengandung huruf yang mungkin salah baca OCR. Cek manual.")
+    # Salah baca OCR: dicek pada teks OCR asli, bukan pada hasil model,
+    # karena model bisa memperbaiki teks secara diam-diam
+    noise = find_ocr_noise(ocr_text)
+    if noise:
+        add("warning", "OCR_SUSPECT",
+            f"Teks OCR mengandung token yang mungkin salah baca: {', '.join(noise)}. Cek manual.")
 
     quotation_iso = parse_date(doc.quotation_date)
     if doc.quotation_date and not quotation_iso:

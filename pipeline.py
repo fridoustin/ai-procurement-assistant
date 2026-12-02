@@ -59,8 +59,8 @@ def extract_quotation(llm, markdown: str) -> QuotationExtraction:
     response = llm.responses.parse(
         model=os.environ["MODEL_DEPLOYMENT"],
         input=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": f"Dokumen:\n\n{markdown}"},
+            {"type": "message", "role": "system", "content": SYSTEM_PROMPT},
+            {"type": "message", "role": "user", "content": f"Dokumen:\n\n{markdown}"},
         ],
         text_format=QuotationExtraction,
         reasoning={"effort": "low"},

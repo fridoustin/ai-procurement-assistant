@@ -1,0 +1,147 @@
+{
+  "quotation_01_sinar_jaya.pdf": {
+    "document_type": "quotation",
+    "vendor_name": "PT Sinar Jaya",
+    "quotation_number": "SJ/2026/001",
+    "quotation_date_iso": "2026-11-03",
+    "valid_until_iso": "2026-11-17",
+    "currency": "IDR",
+    "subtotal": 20500000,
+    "tax_amount": 2255000,
+    "grand_total": 22755000,
+    "tax_included": false,
+    "line_items": [
+      {"quantity": 10, "unit_price": 1200000, "line_total": 12000000},
+      {"quantity": 10, "unit_price": 850000, "line_total": 8500000}
+    ],
+    "validation_status": "passed",
+    "required_issue_codes": []
+  },
+  "quotation_02_mitra_teknik.pdf": {
+    "document_type": "quotation",
+    "vendor_name": "CV Mitra Teknik",
+    "quotation_number": "MT-0457",
+    "quotation_date_iso": "2026-11-05",
+    "valid_until_iso": null,
+    "currency": "IDR",
+    "subtotal": null,
+    "tax_amount": null,
+    "grand_total": 5550000,
+    "line_items": [
+      {"quantity": 4, "unit_price": 750000, "line_total": 2700000},
+      {"quantity": 6, "unit_price": 500000, "line_total": 2850000}
+    ],
+    "validation_status": "passed",
+    "required_issue_codes": []
+  },
+  "quotation_03_apex_english.pdf": {
+    "document_type": "quotation",
+    "vendor_name": "Apex Industrial Supply",
+    "quotation_number": "AIS-2026-310",
+    "quotation_date_iso": "2026-11-19",
+    "valid_until_iso": "2026-12-19",
+    "currency": "IDR",
+    "subtotal": 5450000,
+    "tax_amount": 599500,
+    "grand_total": 6049500,
+    "tax_included": false,
+    "line_items": [
+      {"quantity": 50, "unit_price": 95000, "line_total": 4750000},
+      {"quantity": 20, "unit_price": 35000, "line_total": 700000}
+    ],
+    "validation_status": "passed",
+    "required_issue_codes": []
+  },
+  "quotation_04_foto_berkah_abadi.jpg": {
+    "document_type": "quotation",
+    "vendor_name": "CV Berkah Abadi",
+    "quotation_number": "045/BA/XI/2026",
+    "quotation_date_iso": "2026-11-20",
+    "currency": "IDR",
+    "subtotal": null,
+    "tax_amount": null,
+    "grand_total": 41500000,
+    "tax_included": false,
+    "line_items": [
+      {"quantity": 3, "unit_price": 12500000, "line_total": 37500000},
+      {"quantity": 10, "unit_price": 150000, "line_total": 1500000}
+    ],
+    "validation_status": "failed_validation",
+    "required_issue_codes": ["TOTAL_MISMATCH"]
+  },
+  "quotation_05_cahaya_prima.pdf": {
+    "document_type": "quotation",
+    "vendor_name": "PT Cahaya Prima",
+    "quotation_number": "CP-221/XI/2026",
+    "quotation_date_iso": "2026-11-09",
+    "valid_until_iso": null,
+    "currency": "IDR",
+    "subtotal": null,
+    "tax_amount": null,
+    "grand_total": 6660000,
+    "tax_included": true,
+    "line_items": [
+      {"quantity": 2, "unit_price": 3330000, "line_total": 6660000}
+    ],
+    "validation_status": "passed",
+    "required_issue_codes": []
+  },
+  "quotation_06_abadi_jaya_foto.jpg": {
+    "document_type": "quotation",
+    "vendor_name": "Toko Abadi Jaya",
+    "quotation_number": null,
+    "quotation_date_iso": "2026-11-14",
+    "valid_until_iso": null,
+    "currency": null,
+    "grand_total": 2250000,
+    "line_items": [
+      {"quantity": 50, "unit_price": 45000, "line_total": 2250000}
+    ],
+    "validation_status": "review_suggested",
+    "required_issue_codes": ["MISSING_NUMBER", "CURRENCY_MISSING"]
+  },
+  "quotation_07_global_supplies.pdf": {
+    "document_type": "quotation",
+    "vendor_name": "Global Supplies Ltd",
+    "quotation_number": "GS-8841",
+    "quotation_date_iso": "2026-11-16",
+    "currency": "IDR",
+    "grand_total": 20000100,
+    "line_items": [
+      {"quantity": 100, "unit_price": 125000, "line_total": 12500000},
+      {"quantity": 200, "unit_price": 37500.5, "line_total": 7500100}
+    ],
+    "validation_status": "passed",
+    "required_issue_codes": []
+  },
+  "quotation_08_tekno_impor.pdf": {
+    "document_type": "quotation",
+    "vendor_name": "PT Tekno Impor",
+    "quotation_number": "TI-090",
+    "quotation_date_iso": "2026-11-18",
+    "grand_total": null,
+    "line_items": [
+      {"quantity": 1, "unit_price": 2400, "line_total": 2400},
+      {"quantity": 1, "unit_price": 7500000, "line_total": 7500000}
+    ],
+    "validation_status": "failed_validation",
+    "required_issue_codes": ["MIXED_CURRENCY"]
+  },
+  "quotation_09_maju_bersama_foto.jpg": {
+    "document_type": "quotation",
+    "vendor_name": "PT Maju Bersama",
+    "quotation_date_iso": null,
+    "grand_total": 7200000,
+    "line_items": [
+      {"quantity": 5, "unit_price": 1100000, "line_total": 5500000},
+      {"quantity": 20, "unit_price": 85000, "line_total": 1700000}
+    ],
+    "validation_status": "review_suggested",
+    "required_issue_codes": ["OCR_SUSPECT"]
+  },
+  "invoice_10_sinar_jaya.pdf": {
+    "document_type": "invoice",
+    "validation_status": "failed_validation",
+    "required_issue_codes": ["NOT_A_QUOTATION"]
+  }
+}

@@ -4,3 +4,6 @@ azure-identity
 openai
 pydantic>=2
 python-dotenv
+fastapi
+uvicorn
+python-multipart

@@ -46,14 +46,19 @@ def make_clients():
     return ocr, project.get_openai_client()
 
 
-def read_document(ocr: ContentUnderstandingClient, path: Path) -> str:
-    """OCR + tabel dengan prebuilt-layout. Mengembalikan markdown."""
+def read_document_bytes(ocr: ContentUnderstandingClient, data: bytes) -> str:
+    """OCR + tabel dengan prebuilt-layout dari isi file. Mengembalikan markdown."""
     poller = ocr.begin_analyze_binary(
         analyzer_id="prebuilt-layout",
-        binary_input=path.read_bytes(),
+        binary_input=data,
     )
     result = poller.result()
     return "\n\n".join(c.markdown for c in result.contents if c.markdown)
+
+
+def read_document(ocr: ContentUnderstandingClient, path: Path) -> str:
+    """OCR + tabel dengan prebuilt-layout dari sebuah file."""
+    return read_document_bytes(ocr, path.read_bytes())
 
 
 def extract_quotation(llm, markdown: str) -> QuotationExtraction:
